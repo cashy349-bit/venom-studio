@@ -1,0 +1,13 @@
+FROM gradle:8.9-jdk17
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3 unzip curl && rm -rf /var/lib/apt/lists/*
+ENV ANDROID_HOME=/opt/android-sdk ANDROID_SDK_ROOT=/opt/android-sdk
+ENV GRADLE_USER_HOME=/opt/gradle-cache
+RUN mkdir -p /opt/gradle-cache && chown gradle:gradle /opt/gradle-cache
+RUN mkdir -p /opt/android-sdk/cmdline-tools && curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/android.zip && unzip -q /tmp/android.zip -d /tmp/sdk && mv /tmp/sdk/cmdline-tools /opt/android-sdk/cmdline-tools/latest && rm -rf /tmp/android.zip /tmp/sdk && yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null && /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'platform-tools' && chown -R gradle:gradle /opt/android-sdk
+WORKDIR /worker
+COPY --chown=gradle:gradle apk_worker.py android_studio.py store.py ./
+USER gradle
+RUN python3 -c "from android_studio import project; from pathlib import Path; [(Path('/tmp/warm',p).parent.mkdir(parents=True,exist_ok=True),Path('/tmp/warm',p).write_text(v)) for p,v in project('Warmup',{'index.html':'<html>OK</html>'}).items()]" && cd /tmp/warm && gradle --no-daemon --max-workers=2 assembleDebug && rm -rf /tmp/warm
+EXPOSE 8787
+CMD ["python3","apk_worker.py"]

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000">
+  <title>Venom — Nexus</title>
+  <link rel="stylesheet" href="/style.css?v=83-liquid">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/app.js?v=83-liquid" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#views">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo-emblem brand-mark" aria-hidden="true"><span class="fang fang-left"></span><span class="fang fang-right"></span><span class="fang fang-core"></span></span>
+        <div><span class="wordmark">venom<span>.</span></span><small class="edition">Liquid</small></div>
+      </div>
+      <button id="desktopnew" class="primary full new-conversation">＋ New conversation</button>
+      <nav id="desktopnav" aria-label="Workspace navigation"></nav>
+      <div class="sidebar-recents hidden" id="sidebarRecents"><h2>Recent chats</h2><div id="desktopRecentList"></div></div>
+      <div class="sidebar-bottom">
+        <div class="online"><i></i><span id="connection" role="status">Connecting…</span></div>
+        <span class="version">VENOM AI PRO · 8.3</span>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <div class="brand mobile-brand">
+          <span class="logo-emblem brand-mark" aria-hidden="true"><span class="fang fang-left"></span><span class="fang fang-right"></span><span class="fang fang-core"></span></span>
+          <div><span class="wordmark">venom<span>.</span></span><small class="edition">Liquid</small></div>
+        </div>
+        <div id="pageTitle" class="page-title">Chat</div>
+        <div class="header-right">
+          <button class="wallet-chip" id="walletChip" aria-label="Open credit wallet"><span class="coin" aria-hidden="true">◈</span><span id="balance">—</span><small>credits</small></button>
+          <button class="avatar" id="profile" aria-label="Settings">V</button>
+        </div>
+      </header>
+      <div id="notice" class="notice hidden" role="alert"></div>
+      <div class="resume-notice hidden" id="resumeNotice">
+        <div><strong>Saved work</strong><small>Continue your unfinished request.</small></div>
+        <button id="resumeBtn" class="primary">Continue</button><button id="cancelResume" class="secondary">Cancel</button>
+      </div>
+      <div id="views" tabindex="-1">
+        <section id="chatView" class="view active chat-view" aria-label="Chat" data-empty="true">
+          <div class="chat-toolbar">
+            <button id="modelName" class="model-select" aria-label="Choose AI model"><span>Smart routing</span></button>
+            <button class="secondary new-chat" id="newChat">＋ New chat</button>
+          </div>
+          <div class="chat-content" id="chatContent">
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="welcome" id="welcome">
+              <div class="hero-brand">
+                <div class="logo-emblem hero-logo" aria-hidden="true">
+                  <span class="fang fang-left"></span><span class="fang fang-right"></span><span class="fang fang-core"></span>
+                </div>
+                <h1>VENOM<span>AI</span></h1>
+                <p>Chat, code, create.</p>
+                <span class="availability"><i></i><span id="welcomeStatus">Connecting to workspace…</span></span>
+              </div>
+            </div>
+          </div>
+          <button class="jump-latest secondary hidden" id="jumpLatest" aria-label="Scroll to latest message">↓ Latest</button>
+          <div id="activity" class="activity hidden" role="status"><span class="spinner"></span><span id="activityText">Working…</span></div>
+          <div class="composer">
+            <div class="composer-inner" id="composerDrop">
+              <div id="attachment" class="attachment hidden"></div>
+              <textarea id="prompt" rows="2" maxlength="80000" placeholder="What can I help you build?" aria-label="Message"></textarea>
+              <div class="composer-bottom">
+                <div class="composer-tools">
+                  <button class="icon-button" id="attachBtn" aria-label="Attach a file" title="Attach a file">＋</button>
+                  <select id="mode" hidden aria-label="Selected task mode">
+                    <option value="">Auto</option><option value="/code ">Code</option><option value="/project ">Project</option>
+                    <option value="/compare ">Compare</option><option value="/research ">Research</option><option value="/agent ">Agents</option>
+                  </select>
+                  <button class="mode-button" id="modeBtn" aria-label="Choose task mode" aria-haspopup="dialog">Auto <span aria-hidden="true">⌄</span></button>
+                  <button class="icon-button voice-button" id="voiceInput" aria-label="Dictate message" title="Dictate message">◉</button>
+                  <span class="composer-hint">Ctrl + Enter</span>
+                </div>
+                <button id="sendBtn" class="primary send-button" aria-label="Send message">↑</button>
+              </div>
+            </div>
+            <div class="footnote">Check important answers and generated code.</div>
+            <input type="file" id="fileInput" hidden>
+          </div>
+          <div class="launch-actions" id="launchActions">
+            <div class="starter-grid" id="starters" aria-label="Start a task"></div>
+            <section class="launch-recents hidden" id="launchRecents">
+              <div class="recent-head"><h2>Pick up where you left off</h2><button id="openHistory" class="text-action">All chats</button></div>
+              <div id="homeRecentList"></div>
+            </section>
+          </div>
+          </div>
+        </section>
+        <section id="studioView" class="view scroll-view" aria-label="Development studio">
+          <div class="section-heading"><div><h1>Build studio</h1><p class="intro">From an idea to source code.</p></div></div>
+          <div class="search-field"><input id="studioSearch" type="search" placeholder="Find a tool…" aria-label="Search studio tools" autocomplete="off"></div>
+          <div class="studio-filters" id="studioFilters" role="group" aria-label="Filter development tools"></div>
+          <section class="studio-launch" id="studioLaunch"><h2>Create</h2><div id="studioTools" class="tool-grid"></div></section>
+          <section class="panel workspace-panel" id="workspacePanel"><h2>Workspace tools</h2><div id="workspaceTools" class="action-list"></div></section><p id="noStudioResults" class="empty hidden">No matching tools. Try another search.</p>
+          <section class="panel"><h2>Command center</h2><div class="inline-input"><input id="commandInput" placeholder="/checkpoint name…" aria-label="Bot command" autocomplete="off"><button class="primary" id="commandGo">Run</button></div></section>
+        </section>
+        <section id="filesView" class="view scroll-view" aria-label="Files">
+          <div class="section-heading heading-row"><div><h1>File vault</h1><p class="intro">Your generated and uploaded files.</p></div><button class="primary" id="uploadBtn">＋ Upload</button></div>
+          <div class="inline-input"><input id="fileSearch" type="search" placeholder="Search files…" aria-label="Search files" autocomplete="off"><button class="secondary" id="vaultZip">Export ZIP</button></div>
+          <div class="panel file-list" id="fileList"></div>
+        </section>
+        <section id="walletView" class="view scroll-view" aria-label="Credit wallet">
+          <div class="section-heading"><h1>Wallet</h1></div>
+          <div class="wallet-hero">
+            <span class="eyebrow">Available credits</span><div id="walletBalance" class="big-number">—</div>
+            <p id="creditBreakdown">Your credit balance will appear here.</p>
+            <p id="membershipTag" class="membership-tag">Membership and daily streak</p>
+          </div>
+          <div class="daily-feature"><div><small>Daily check-in · midnight IST</small><strong>67 credits every day</strong><p id="dailyStatus">Claim your daily allowance.</p></div><button id="dailyBtn" class="primary">Claim</button></div>
+          <section><h2>Top up with Stars</h2><div id="packs" class="pack-grid"></div></section>
+          <section class="panel"><h2>Credit activity</h2><div id="walletActions" class="action-list"></div></section>
+          <div class="subtle">Your balance updates after Telegram verifies a purchase.</div>
+        </section>
+        <section id="historyView" class="view scroll-view" aria-label="Conversations">
+          <div class="section-heading heading-row"><div><h1>Conversations</h1><p class="intro">Pick up where you left off.</p></div><button class="primary" id="historyNew">＋ New</button></div>
+          <input type="search" id="chatSearch" class="sheet-input" placeholder="Search conversations…" aria-label="Search conversations" autocomplete="off">
+          <div id="chatList" class="panel action-list"></div><section class="panel"><h2>Conversation tools</h2><div id="historyActions" class="action-list"></div></section>
+        </section>
+        <section id="settingsView" class="view scroll-view" aria-label="Settings">
+          <div class="section-heading"><h1>Settings</h1><p class="intro">Make Venom work your way.</p></div>
+          <section class="panel"><h2>Model &amp; behavior</h2><div id="settingRows" class="action-list"></div></section>
+          <section class="panel"><h2>Appearance &amp; accessibility</h2><div class="action-list" id="appearanceRows"></div></section>
+          <section class="panel"><h2>Usage</h2><div class="stats"><div><small>Requests</small><strong id="requests">—</strong></div><div><small>Reported tokens</small><strong id="tokens">—</strong></div></div></section>
+          <section class="panel"><h2>Account &amp; support</h2><div id="supportActions" class="action-list"></div></section>
+          <section class="panel hidden" id="adminPanel"><h2>Owner controls</h2><div id="adminActions" class="action-list"></div></section>
+        </section>
+      </div>
+      <nav id="bottomnav" class="bottomnav" aria-label="Mobile navigation"></nav>
+    </main>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h2 id="sheetTitle">Details</h2><button class="icon-button" id="closeSheet" aria-label="Close dialog">×</button></div>
+    <div id="sheetBody"></div>
+  </dialog>
+</body>
+</html>

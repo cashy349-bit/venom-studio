@@ -1,0 +1,18 @@
+services:
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.apk
+    environment:
+      APK_BUILD_KEY: ${APK_BUILD_KEY:?Set APK_BUILD_KEY}
+    ports:
+      - '127.0.0.1:8787:8787'
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [isolated]
+networks:
+  isolated:
+    internal: true
